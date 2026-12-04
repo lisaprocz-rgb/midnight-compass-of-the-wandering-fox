@@ -14470,6 +14470,15 @@ const Ao = {
     TP5: "Oct 1–Nov 23 · Nov 27–30",
     TP6: "Feb 16–Mar 20 · Mar 29–Apr 30 · Nov 24–26",
     TP7: "Mar 21–28 · Dec 24–31",
+  },
+  oP28 = {
+    TP1: "Sep 1–30",
+    TP2: "Jan 1–31 · May 1–14",
+    TP3: "May 15–Jun 10 · Aug 9–31",
+    TP4: "Feb 1–15 · Jun 11–Aug 8 · Dec 1–23",
+    TP5: "Oct 1–Nov 21 · Nov 25–30",
+    TP6: "Feb 16–Apr 8 · Apr 17–30 · Nov 22–24",
+    TP7: "Apr 9–16 · Dec 24–31",
   };
 function nP(n, r) {
   return (n === 1 && r <= 3) ||
@@ -14620,15 +14629,44 @@ function mw(n, r) {
                 ? "TP1"
                 : "TP2";
 }
+// 2028 travel periods, from Disney's official 2028 DVC points charts (released Dec 3, 2026).
+function tp2028(n, r) {
+  return (n === 4 && r >= 9 && r <= 16) || (n === 12 && r >= 24)
+    ? "TP7"
+    : (n === 2 && r >= 16) ||
+        n === 3 ||
+        (n === 4 && r <= 8) ||
+        (n === 4 && r >= 17) ||
+        (n === 11 && r >= 22 && r <= 24)
+      ? "TP6"
+      : n === 10 || (n === 11 && r <= 21) || (n === 11 && r >= 25)
+        ? "TP5"
+        : (n === 2 && r <= 15) ||
+            (n === 6 && r >= 11) ||
+            n === 7 ||
+            (n === 8 && r <= 8) ||
+            (n === 12 && r <= 23)
+          ? "TP4"
+          : (n === 5 && r >= 15) || (n === 6 && r <= 10) || (n === 8 && r >= 9)
+            ? "TP3"
+            : n === 1 || (n === 5 && r <= 14)
+              ? "TP2"
+              : n === 9
+                ? "TP1"
+                : "TP2";
+}
+function seasonFor(s, a, u) {
+  return s >= 2028 ? tp2028(a, u) : s >= 2027 ? mw(a, u) : yw(a, u);
+}
 function kw(n) {
   const r = new Date(n + "T12:00:00"),
     s = r.getFullYear(),
     a = r.getMonth() + 1,
     u = r.getDate();
-  return s >= 2027 ? mw(a, u) : yw(a, u);
+  return seasonFor(s, a, u);
 }
 function aP(n) {
-  return n >= 2027 ? tP : eP;
+  return n >= 2028 ? oP28 : n >= 2027 ? tP : eP;
 }
 function lP(n) {
   const s = new Date(n + "T12:00:00").getDay();
@@ -14683,6 +14721,23 @@ const uP = {
       P5: "Jun 1–Aug 15",
       P6: "Mar 15–28 · Apr 6–30",
       P7: "Mar 29–Apr 5 · Nov 24–27 · Dec 18–31",
+    },
+  },
+  cP28 = {
+    GCAL: {
+      P1: "Jan 2–Feb 26 · Sep 3–Oct 5",
+      P2: "Apr 23–Jun 25 · Oct 6–Nov 20 · Nov 26–Dec 21",
+      P3: "Feb 27–Apr 6 · Jun 26–Sep 2",
+      P4: "Jan 1 · Apr 7–22 · Nov 21–25 · Dec 22–31",
+    },
+    VDH: {
+      P1: "Jan 1–31",
+      P2: "May 1–22 · Aug 16–Sep 15",
+      P3: "Feb 1–Mar 14 · Sep 16–30",
+      P4: "May 23–31 · Oct 1–Nov 20 · Nov 25–Dec 17",
+      P5: "Jun 1–Aug 15",
+      P6: "Mar 15–Apr 8 · Apr 17–30",
+      P7: "Apr 9–16 · Nov 21–24 · Dec 18–31",
     },
   },
   dP = { AUL: !0, GCAL: !1, VB: !1, HH: !1, VDH: !1 },
@@ -16558,6 +16613,913 @@ const uP = {
       },
     },
   },
+  // 2028 points, from Disney's official 2028 DVC points charts (released Dec 3, 2026).
+  pts2028 = {
+    AKV: {
+      studio: {
+        V: {
+          TP1: { weekday: 8, weekend: 11 },
+          TP2: { weekday: 9, weekend: 12 },
+          TP3: { weekday: 9, weekend: 13 },
+          TP4: { weekday: 10, weekend: 13 },
+          TP5: { weekday: 11, weekend: 14 },
+          TP6: { weekday: 13, weekend: 16 },
+          TP7: { weekday: 17, weekend: 19 },
+        },
+        S: {
+          TP1: { weekday: 10, weekend: 13 },
+          TP2: { weekday: 12, weekend: 14 },
+          TP3: { weekday: 13, weekend: 15 },
+          TP4: { weekday: 14, weekend: 15 },
+          TP5: { weekday: 15, weekend: 16 },
+          TP6: { weekday: 16, weekend: 18 },
+          TP7: { weekday: 21, weekend: 23 },
+        },
+        SV: {
+          TP1: { weekday: 12, weekend: 15 },
+          TP2: { weekday: 14, weekend: 16 },
+          TP3: { weekday: 15, weekend: 17 },
+          TP4: { weekday: 15, weekend: 18 },
+          TP5: { weekday: 17, weekend: 19 },
+          TP6: { weekday: 17, weekend: 21 },
+          TP7: { weekday: 26, weekend: 29 },
+        },
+        C: {
+          TP1: { weekday: 20, weekend: 24 },
+          TP2: { weekday: 23, weekend: 26 },
+          TP3: { weekday: 23, weekend: 26 },
+          TP4: { weekday: 25, weekend: 27 },
+          TP5: { weekday: 26, weekend: 29 },
+          TP6: { weekday: 27, weekend: 31 },
+          TP7: { weekday: 37, weekend: 40 },
+        },
+      },
+      "1br": {
+        V: {
+          TP1: { weekday: 19, weekend: 23 },
+          TP2: { weekday: 21, weekend: 23 },
+          TP3: { weekday: 23, weekend: 24 },
+          TP4: { weekday: 23, weekend: 25 },
+          TP5: { weekday: 25, weekend: 27 },
+          TP6: { weekday: 26, weekend: 29 },
+          TP7: { weekday: 34, weekend: 39 },
+        },
+        S: {
+          TP1: { weekday: 20, weekend: 25 },
+          TP2: { weekday: 24, weekend: 28 },
+          TP3: { weekday: 26, weekend: 29 },
+          TP4: { weekday: 27, weekend: 30 },
+          TP5: { weekday: 29, weekend: 32 },
+          TP6: { weekday: 32, weekend: 35 },
+          TP7: { weekday: 38, weekend: 45 },
+        },
+        SV: {
+          TP1: { weekday: 26, weekend: 30 },
+          TP2: { weekday: 30, weekend: 33 },
+          TP3: { weekday: 32, weekend: 35 },
+          TP4: { weekday: 33, weekend: 35 },
+          TP5: { weekday: 34, weekend: 39 },
+          TP6: { weekday: 37, weekend: 41 },
+          TP7: { weekday: 45, weekend: 51 },
+        },
+        C: {
+          TP1: { weekday: 41, weekend: 46 },
+          TP2: { weekday: 43, weekend: 48 },
+          TP3: { weekday: 45, weekend: 51 },
+          TP4: { weekday: 47, weekend: 51 },
+          TP5: { weekday: 50, weekend: 57 },
+          TP6: { weekday: 54, weekend: 61 },
+          TP7: { weekday: 67, weekend: 74 },
+        },
+      },
+      "2br": {
+        V: {
+          TP1: { weekday: 25, weekend: 32 },
+          TP2: { weekday: 28, weekend: 34 },
+          TP3: { weekday: 31, weekend: 35 },
+          TP4: { weekday: 32, weekend: 36 },
+          TP5: { weekday: 35, weekend: 40 },
+          TP6: { weekday: 37, weekend: 43 },
+          TP7: { weekday: 51, weekend: 56 },
+        },
+        S: {
+          TP1: { weekday: 28, weekend: 34 },
+          TP2: { weekday: 31, weekend: 37 },
+          TP3: { weekday: 32, weekend: 39 },
+          TP4: { weekday: 35, weekend: 40 },
+          TP5: { weekday: 36, weekend: 44 },
+          TP6: { weekday: 40, weekend: 48 },
+          TP7: { weekday: 55, weekend: 60 },
+        },
+        SV: {
+          TP1: { weekday: 35, weekend: 43 },
+          TP2: { weekday: 39, weekend: 47 },
+          TP3: { weekday: 42, weekend: 50 },
+          TP4: { weekday: 43, weekend: 50 },
+          TP5: { weekday: 47, weekend: 57 },
+          TP6: { weekday: 52, weekend: 61 },
+          TP7: { weekday: 70, weekend: 76 },
+        },
+        C: {
+          TP1: { weekday: 55, weekend: 62 },
+          TP2: { weekday: 59, weekend: 68 },
+          TP3: { weekday: 63, weekend: 70 },
+          TP4: { weekday: 65, weekend: 72 },
+          TP5: { weekday: 68, weekend: 79 },
+          TP6: { weekday: 74, weekend: 87 },
+          TP7: { weekday: 99, weekend: 109 },
+        },
+      },
+      "3br": {
+        S: {
+          TP1: { weekday: 68, weekend: 78 },
+          TP2: { weekday: 73, weekend: 82 },
+          TP3: { weekday: 78, weekend: 88 },
+          TP4: { weekday: 81, weekend: 92 },
+          TP5: { weekday: 88, weekend: 100 },
+          TP6: { weekday: 97, weekend: 111 },
+          TP7: { weekday: 117, weekend: 135 },
+        },
+        SV: {
+          TP1: { weekday: 73, weekend: 85 },
+          TP2: { weekday: 79, weekend: 89 },
+          TP3: { weekday: 86, weekend: 95 },
+          TP4: { weekday: 89, weekend: 100 },
+          TP5: { weekday: 96, weekend: 110 },
+          TP6: { weekday: 107, weekend: 121 },
+          TP7: { weekday: 127, weekend: 144 },
+        },
+      },
+    },
+    BLT: {
+      studio: {
+        S: {
+          TP1: { weekday: 13, weekend: 16 },
+          TP2: { weekday: 15, weekend: 17 },
+          TP3: { weekday: 16, weekend: 18 },
+          TP4: { weekday: 17, weekend: 19 },
+          TP5: { weekday: 18, weekend: 21 },
+          TP6: { weekday: 19, weekend: 22 },
+          TP7: { weekday: 26, weekend: 29 },
+        },
+        L: {
+          TP1: { weekday: 16, weekend: 19 },
+          TP2: { weekday: 18, weekend: 19 },
+          TP3: { weekday: 19, weekend: 20 },
+          TP4: { weekday: 19, weekend: 21 },
+          TP5: { weekday: 20, weekend: 23 },
+          TP6: { weekday: 21, weekend: 24 },
+          TP7: { weekday: 28, weekend: 32 },
+        },
+        T: {
+          TP1: { weekday: 18, weekend: 23 },
+          TP2: { weekday: 20, weekend: 23 },
+          TP3: { weekday: 21, weekend: 25 },
+          TP4: { weekday: 23, weekend: 26 },
+          TP5: { weekday: 24, weekend: 27 },
+          TP6: { weekday: 26, weekend: 29 },
+          TP7: { weekday: 34, weekend: 38 },
+        },
+      },
+      "1br": {
+        S: {
+          TP1: { weekday: 24, weekend: 32 },
+          TP2: { weekday: 28, weekend: 35 },
+          TP3: { weekday: 30, weekend: 38 },
+          TP4: { weekday: 31, weekend: 39 },
+          TP5: { weekday: 33, weekend: 41 },
+          TP6: { weekday: 36, weekend: 44 },
+          TP7: { weekday: 48, weekend: 56 },
+        },
+        L: {
+          TP1: { weekday: 29, weekend: 36 },
+          TP2: { weekday: 33, weekend: 38 },
+          TP3: { weekday: 35, weekend: 41 },
+          TP4: { weekday: 36, weekend: 44 },
+          TP5: { weekday: 38, weekend: 47 },
+          TP6: { weekday: 42, weekend: 48 },
+          TP7: { weekday: 53, weekend: 62 },
+        },
+        T: {
+          TP1: { weekday: 35, weekend: 44 },
+          TP2: { weekday: 39, weekend: 46 },
+          TP3: { weekday: 41, weekend: 50 },
+          TP4: { weekday: 45, weekend: 53 },
+          TP5: { weekday: 47, weekend: 56 },
+          TP6: { weekday: 49, weekend: 59 },
+          TP7: { weekday: 64, weekend: 75 },
+        },
+      },
+      "2br": {
+        S: {
+          TP1: { weekday: 35, weekend: 42 },
+          TP2: { weekday: 40, weekend: 45 },
+          TP3: { weekday: 42, weekend: 48 },
+          TP4: { weekday: 43, weekend: 49 },
+          TP5: { weekday: 45, weekend: 53 },
+          TP6: { weekday: 50, weekend: 57 },
+          TP7: { weekday: 66, weekend: 77 },
+        },
+        L: {
+          TP1: { weekday: 38, weekend: 47 },
+          TP2: { weekday: 43, weekend: 50 },
+          TP3: { weekday: 46, weekend: 54 },
+          TP4: { weekday: 47, weekend: 58 },
+          TP5: { weekday: 50, weekend: 61 },
+          TP6: { weekday: 54, weekend: 62 },
+          TP7: { weekday: 72, weekend: 84 },
+        },
+        T: {
+          TP1: { weekday: 48, weekend: 59 },
+          TP2: { weekday: 54, weekend: 61 },
+          TP3: { weekday: 57, weekend: 66 },
+          TP4: { weekday: 58, weekend: 67 },
+          TP5: { weekday: 60, weekend: 72 },
+          TP6: { weekday: 65, weekend: 76 },
+          TP7: { weekday: 88, weekend: 98 },
+        },
+      },
+      "3br": {
+        L: {
+          TP1: { weekday: 82, weekend: 98 },
+          TP2: { weekday: 88, weekend: 104 },
+          TP3: { weekday: 96, weekend: 112 },
+          TP4: { weekday: 100, weekend: 115 },
+          TP5: { weekday: 108, weekend: 126 },
+          TP6: { weekday: 120, weekend: 140 },
+          TP7: { weekday: 146, weekend: 171 },
+        },
+        T: {
+          TP1: { weekday: 101, weekend: 120 },
+          TP2: { weekday: 106, weekend: 125 },
+          TP3: { weekday: 113, weekend: 135 },
+          TP4: { weekday: 119, weekend: 140 },
+          TP5: { weekday: 131, weekend: 153 },
+          TP6: { weekday: 143, weekend: 168 },
+          TP7: { weekday: 176, weekend: 207 },
+        },
+      },
+    },
+    BCV: {
+      studio: {
+        STD: {
+          TP1: { weekday: 14, weekend: 15 },
+          TP2: { weekday: 15, weekend: 16 },
+          TP3: { weekday: 16, weekend: 17 },
+          TP4: { weekday: 17, weekend: 18 },
+          TP5: { weekday: 17, weekend: 21 },
+          TP6: { weekday: 18, weekend: 22 },
+          TP7: { weekday: 27, weekend: 28 },
+        },
+      },
+      "1br": {
+        STD: {
+          TP1: { weekday: 26, weekend: 31 },
+          TP2: { weekday: 29, weekend: 33 },
+          TP3: { weekday: 29, weekend: 36 },
+          TP4: { weekday: 34, weekend: 38 },
+          TP5: { weekday: 36, weekend: 39 },
+          TP6: { weekday: 37, weekend: 42 },
+          TP7: { weekday: 51, weekend: 56 },
+        },
+      },
+      "2br": {
+        STD: {
+          TP1: { weekday: 36, weekend: 43 },
+          TP2: { weekday: 38, weekend: 44 },
+          TP3: { weekday: 41, weekend: 46 },
+          TP4: { weekday: 44, weekend: 47 },
+          TP5: { weekday: 46, weekend: 52 },
+          TP6: { weekday: 48, weekend: 55 },
+          TP7: { weekday: 68, weekend: 71 },
+        },
+      },
+    },
+    BWV: {
+      studio: {
+        S: {
+          TP1: { weekday: 10, weekend: 13 },
+          TP2: { weekday: 10, weekend: 14 },
+          TP3: { weekday: 11, weekend: 15 },
+          TP4: { weekday: 11, weekend: 16 },
+          TP5: { weekday: 14, weekend: 16 },
+          TP6: { weekday: 15, weekend: 19 },
+          TP7: { weekday: 22, weekend: 24 },
+        },
+        B: {
+          TP1: { weekday: 14, weekend: 16 },
+          TP2: { weekday: 15, weekend: 16 },
+          TP3: { weekday: 16, weekend: 17 },
+          TP4: { weekday: 16, weekend: 18 },
+          TP5: { weekday: 18, weekend: 20 },
+          TP6: { weekday: 19, weekend: 22 },
+          TP7: { weekday: 28, weekend: 29 },
+        },
+      },
+      "1br": {
+        S: {
+          TP1: { weekday: 19, weekend: 27 },
+          TP2: { weekday: 23, weekend: 28 },
+          TP3: { weekday: 24, weekend: 30 },
+          TP4: { weekday: 25, weekend: 31 },
+          TP5: { weekday: 28, weekend: 33 },
+          TP6: { weekday: 31, weekend: 36 },
+          TP7: { weekday: 42, weekend: 48 },
+        },
+        B: {
+          TP1: { weekday: 26, weekend: 29 },
+          TP2: { weekday: 29, weekend: 34 },
+          TP3: { weekday: 32, weekend: 37 },
+          TP4: { weekday: 35, weekend: 39 },
+          TP5: { weekday: 35, weekend: 41 },
+          TP6: { weekday: 39, weekend: 43 },
+          TP7: { weekday: 50, weekend: 56 },
+        },
+      },
+      "2br": {
+        S: {
+          TP1: { weekday: 29, weekend: 35 },
+          TP2: { weekday: 32, weekend: 38 },
+          TP3: { weekday: 32, weekend: 41 },
+          TP4: { weekday: 33, weekend: 44 },
+          TP5: { weekday: 39, weekend: 45 },
+          TP6: { weekday: 43, weekend: 49 },
+          TP7: { weekday: 60, weekend: 67 },
+        },
+        B: {
+          TP1: { weekday: 35, weekend: 40 },
+          TP2: { weekday: 39, weekend: 45 },
+          TP3: { weekday: 41, weekend: 47 },
+          TP4: { weekday: 43, weekend: 47 },
+          TP5: { weekday: 45, weekend: 51 },
+          TP6: { weekday: 51, weekend: 55 },
+          TP7: { weekday: 68, weekend: 77 },
+        },
+      },
+      "3br": {
+        B: {
+          TP1: { weekday: 76, weekend: 88 },
+          TP2: { weekday: 81, weekend: 91 },
+          TP3: { weekday: 88, weekend: 97 },
+          TP4: { weekday: 89, weekend: 102 },
+          TP5: { weekday: 101, weekend: 114 },
+          TP6: { weekday: 110, weekend: 124 },
+          TP7: { weekday: 133, weekend: 145 },
+        },
+      },
+    },
+    GFV: {
+      resort_studio: {
+        S: {
+          TP1: { weekday: 16, weekend: 20 },
+          TP2: { weekday: 17, weekend: 20 },
+          TP3: { weekday: 18, weekend: 21 },
+          TP4: { weekday: 18, weekend: 21 },
+          TP5: { weekday: 22, weekend: 24 },
+          TP6: { weekday: 24, weekend: 26 },
+          TP7: { weekday: 32, weekend: 37 },
+        },
+        L: {
+          TP1: { weekday: 19, weekend: 24 },
+          TP2: { weekday: 21, weekend: 24 },
+          TP3: { weekday: 21, weekend: 26 },
+          TP4: { weekday: 22, weekend: 27 },
+          TP5: { weekday: 26, weekend: 29 },
+          TP6: { weekday: 27, weekend: 32 },
+          TP7: { weekday: 38, weekend: 44 },
+        },
+        TP: {
+          TP1: { weekday: 24, weekend: 27 },
+          TP2: { weekday: 25, weekend: 29 },
+          TP3: { weekday: 26, weekend: 31 },
+          TP4: { weekday: 28, weekend: 32 },
+          TP5: { weekday: 32, weekend: 36 },
+          TP6: { weekday: 34, weekend: 41 },
+          TP7: { weekday: 47, weekend: 54 },
+        },
+      },
+      deluxe_studio: {
+        S: {
+          TP1: { weekday: 16, weekend: 20 },
+          TP2: { weekday: 17, weekend: 20 },
+          TP3: { weekday: 18, weekend: 21 },
+          TP4: { weekday: 18, weekend: 21 },
+          TP5: { weekday: 22, weekend: 24 },
+          TP6: { weekday: 24, weekend: 26 },
+          TP7: { weekday: 32, weekend: 37 },
+        },
+        L: {
+          TP1: { weekday: 19, weekend: 24 },
+          TP2: { weekday: 21, weekend: 24 },
+          TP3: { weekday: 21, weekend: 26 },
+          TP4: { weekday: 22, weekend: 27 },
+          TP5: { weekday: 26, weekend: 29 },
+          TP6: { weekday: 27, weekend: 32 },
+          TP7: { weekday: 38, weekend: 44 },
+        },
+      },
+      "1br": {
+        S: {
+          TP1: { weekday: 31, weekend: 41 },
+          TP2: { weekday: 36, weekend: 44 },
+          TP3: { weekday: 38, weekend: 46 },
+          TP4: { weekday: 41, weekend: 48 },
+          TP5: { weekday: 43, weekend: 51 },
+          TP6: { weekday: 46, weekend: 55 },
+          TP7: { weekday: 64, weekend: 75 },
+        },
+        L: {
+          TP1: { weekday: 39, weekend: 48 },
+          TP2: { weekday: 43, weekend: 51 },
+          TP3: { weekday: 46, weekend: 55 },
+          TP4: { weekday: 49, weekend: 57 },
+          TP5: { weekday: 53, weekend: 61 },
+          TP6: { weekday: 55, weekend: 66 },
+          TP7: { weekday: 76, weekend: 89 },
+        },
+      },
+      "2br": {
+        S: {
+          TP1: { weekday: 44, weekend: 55 },
+          TP2: { weekday: 49, weekend: 58 },
+          TP3: { weekday: 53, weekend: 61 },
+          TP4: { weekday: 56, weekend: 65 },
+          TP5: { weekday: 61, weekend: 69 },
+          TP6: { weekday: 65, weekend: 75 },
+          TP7: { weekday: 87, weekend: 103 },
+        },
+        L: {
+          TP1: { weekday: 54, weekend: 65 },
+          TP2: { weekday: 59, weekend: 68 },
+          TP3: { weekday: 62, weekend: 74 },
+          TP4: { weekday: 66, weekend: 78 },
+          TP5: { weekday: 73, weekend: 82 },
+          TP6: { weekday: 75, weekend: 88 },
+          TP7: { weekday: 103, weekend: 122 },
+        },
+      },
+      "3br": {
+        L: {
+          TP1: { weekday: 111, weekend: 131 },
+          TP2: { weekday: 118, weekend: 138 },
+          TP3: { weekday: 126, weekend: 148 },
+          TP4: { weekday: 131, weekend: 155 },
+          TP5: { weekday: 143, weekend: 169 },
+          TP6: { weekday: 161, weekend: 187 },
+          TP7: { weekday: 197, weekend: 227 },
+        },
+      },
+    },
+    OKW: {
+      studio: {
+        STD: {
+          TP1: { weekday: 9, weekend: 13 },
+          TP2: { weekday: 10, weekend: 14 },
+          TP3: { weekday: 10, weekend: 15 },
+          TP4: { weekday: 11, weekend: 16 },
+          TP5: { weekday: 13, weekend: 17 },
+          TP6: { weekday: 15, weekend: 19 },
+          TP7: { weekday: 22, weekend: 26 },
+        },
+      },
+      "1br": {
+        STD: {
+          TP1: { weekday: 20, weekend: 25 },
+          TP2: { weekday: 23, weekend: 26 },
+          TP3: { weekday: 25, weekend: 28 },
+          TP4: { weekday: 26, weekend: 30 },
+          TP5: { weekday: 28, weekend: 34 },
+          TP6: { weekday: 31, weekend: 36 },
+          TP7: { weekday: 40, weekend: 50 },
+        },
+      },
+      "2br": {
+        STD: {
+          TP1: { weekday: 27, weekend: 35 },
+          TP2: { weekday: 31, weekend: 35 },
+          TP3: { weekday: 34, weekend: 38 },
+          TP4: { weekday: 36, weekend: 41 },
+          TP5: { weekday: 39, weekend: 44 },
+          TP6: { weekday: 42, weekend: 49 },
+          TP7: { weekday: 57, weekend: 65 },
+        },
+      },
+      "3br": {
+        STD: {
+          TP1: { weekday: 46, weekend: 56 },
+          TP2: { weekday: 50, weekend: 59 },
+          TP3: { weekday: 53, weekend: 64 },
+          TP4: { weekday: 56, weekend: 69 },
+          TP5: { weekday: 59, weekend: 71 },
+          TP6: { weekday: 66, weekend: 79 },
+          TP7: { weekday: 82, weekend: 106 },
+        },
+      },
+    },
+    PVB: {
+      deluxe_studio: {
+        S: {
+          TP1: { weekday: 15, weekend: 18 },
+          TP2: { weekday: 17, weekend: 20 },
+          TP3: { weekday: 19, weekend: 22 },
+          TP4: { weekday: 20, weekend: 23 },
+          TP5: { weekday: 22, weekend: 25 },
+          TP6: { weekday: 25, weekend: 28 },
+          TP7: { weekday: 34, weekend: 36 },
+        },
+        P: {
+          TP1: { weekday: 20, weekend: 24 },
+          TP2: { weekday: 22, weekend: 24 },
+          TP3: { weekday: 22, weekend: 26 },
+          TP4: { weekday: 24, weekend: 27 },
+          TP5: { weekday: 25, weekend: 30 },
+          TP6: { weekday: 28, weekend: 32 },
+          TP7: { weekday: 41, weekend: 43 },
+        },
+      },
+      bungalow_2br: {
+        P: {
+          TP1: { weekday: 114, weekend: 134 },
+          TP2: { weekday: 122, weekend: 140 },
+          TP3: { weekday: 128, weekend: 147 },
+          TP4: { weekday: 136, weekend: 157 },
+          TP5: { weekday: 150, weekend: 172 },
+          TP6: { weekday: 162, weekend: 185 },
+          TP7: { weekday: 199, weekend: 226 },
+        },
+      },
+      tower_duo: {
+        S: {
+          TP1: { weekday: 13, weekend: 15 },
+          TP2: { weekday: 14, weekend: 16 },
+          TP3: { weekday: 16, weekend: 18 },
+          TP4: { weekday: 17, weekend: 19 },
+          TP5: { weekday: 18, weekend: 20 },
+          TP6: { weekday: 20, weekend: 23 },
+          TP7: { weekday: 27, weekend: 30 },
+        },
+        P: {
+          TP1: { weekday: 17, weekend: 20 },
+          TP2: { weekday: 18, weekend: 20 },
+          TP3: { weekday: 19, weekend: 21 },
+          TP4: { weekday: 20, weekend: 22 },
+          TP5: { weekday: 21, weekend: 24 },
+          TP6: { weekday: 23, weekend: 26 },
+          TP7: { weekday: 32, weekend: 36 },
+        },
+        PM: {
+          TP1: { weekday: 20, weekend: 24 },
+          TP2: { weekday: 21, weekend: 24 },
+          TP3: { weekday: 22, weekend: 26 },
+          TP4: { weekday: 24, weekend: 27 },
+          TP5: { weekday: 26, weekend: 29 },
+          TP6: { weekday: 28, weekend: 32 },
+          TP7: { weekday: 39, weekend: 43 },
+        },
+      },
+      tower_studio: {
+        S: {
+          TP1: { weekday: 15, weekend: 18 },
+          TP2: { weekday: 17, weekend: 20 },
+          TP3: { weekday: 19, weekend: 22 },
+          TP4: { weekday: 20, weekend: 23 },
+          TP5: { weekday: 22, weekend: 25 },
+          TP6: { weekday: 25, weekend: 28 },
+          TP7: { weekday: 34, weekend: 36 },
+        },
+        P: {
+          TP1: { weekday: 20, weekend: 24 },
+          TP2: { weekday: 22, weekend: 24 },
+          TP3: { weekday: 22, weekend: 26 },
+          TP4: { weekday: 24, weekend: 27 },
+          TP5: { weekday: 25, weekend: 30 },
+          TP6: { weekday: 28, weekend: 32 },
+          TP7: { weekday: 41, weekend: 43 },
+        },
+        TP: {
+          TP1: { weekday: 25, weekend: 30 },
+          TP2: { weekday: 26, weekend: 30 },
+          TP3: { weekday: 27, weekend: 32 },
+          TP4: { weekday: 29, weekend: 33 },
+          TP5: { weekday: 31, weekend: 36 },
+          TP6: { weekday: 34, weekend: 39 },
+          TP7: { weekday: 48, weekend: 53 },
+        },
+      },
+      tower_1br: {
+        S: {
+          TP1: { weekday: 30, weekend: 36 },
+          TP2: { weekday: 34, weekend: 40 },
+          TP3: { weekday: 38, weekend: 44 },
+          TP4: { weekday: 40, weekend: 46 },
+          TP5: { weekday: 44, weekend: 50 },
+          TP6: { weekday: 48, weekend: 56 },
+          TP7: { weekday: 68, weekend: 78 },
+        },
+        P: {
+          TP1: { weekday: 39, weekend: 47 },
+          TP2: { weekday: 42, weekend: 48 },
+          TP3: { weekday: 47, weekend: 52 },
+          TP4: { weekday: 48, weekend: 54 },
+          TP5: { weekday: 53, weekend: 60 },
+          TP6: { weekday: 54, weekend: 64 },
+          TP7: { weekday: 78, weekend: 86 },
+        },
+        TP: {
+          TP1: { weekday: 44, weekend: 53 },
+          TP2: { weekday: 47, weekend: 54 },
+          TP3: { weekday: 53, weekend: 61 },
+          TP4: { weekday: 54, weekend: 63 },
+          TP5: { weekday: 58, weekend: 67 },
+          TP6: { weekday: 65, weekend: 75 },
+          TP7: { weekday: 89, weekend: 98 },
+        },
+      },
+      tower_2br: {
+        S: {
+          TP1: { weekday: 46, weekend: 55 },
+          TP2: { weekday: 49, weekend: 57 },
+          TP3: { weekday: 54, weekend: 62 },
+          TP4: { weekday: 56, weekend: 65 },
+          TP5: { weekday: 62, weekend: 70 },
+          TP6: { weekday: 68, weekend: 79 },
+          TP7: { weekday: 92, weekend: 105 },
+        },
+        P: {
+          TP1: { weekday: 56, weekend: 67 },
+          TP2: { weekday: 61, weekend: 69 },
+          TP3: { weekday: 62, weekend: 73 },
+          TP4: { weekday: 68, weekend: 79 },
+          TP5: { weekday: 73, weekend: 84 },
+          TP6: { weekday: 79, weekend: 90 },
+          TP7: { weekday: 109, weekend: 125 },
+        },
+        TP: {
+          TP1: { weekday: 70, weekend: 81 },
+          TP2: { weekday: 72, weekend: 85 },
+          TP3: { weekday: 76, weekend: 90 },
+          TP4: { weekday: 82, weekend: 96 },
+          TP5: { weekday: 90, weekend: 101 },
+          TP6: { weekday: 96, weekend: 110 },
+          TP7: { weekday: 128, weekend: 149 },
+        },
+      },
+      tower_penthouse: {
+        P: {
+          TP1: { weekday: 88, weekend: 105 },
+          TP2: { weekday: 96, weekend: 113 },
+          TP3: { weekday: 102, weekend: 119 },
+          TP4: { weekday: 108, weekend: 122 },
+          TP5: { weekday: 115, weekend: 132 },
+          TP6: { weekday: 126, weekend: 144 },
+          TP7: { weekday: 178, weekend: 198 },
+        },
+        TP: {
+          TP1: { weekday: 110, weekend: 129 },
+          TP2: { weekday: 118, weekend: 136 },
+          TP3: { weekday: 122, weekend: 144 },
+          TP4: { weekday: 128, weekend: 152 },
+          TP5: { weekday: 140, weekend: 162 },
+          TP6: { weekday: 153, weekend: 179 },
+          TP7: { weekday: 197, weekend: 226 },
+        },
+      },
+    },
+    SSR: {
+      studio: {
+        S: {
+          TP1: { weekday: 9, weekend: 14 },
+          TP2: { weekday: 12, weekend: 15 },
+          TP3: { weekday: 13, weekend: 15 },
+          TP4: { weekday: 14, weekend: 16 },
+          TP5: { weekday: 14, weekend: 17 },
+          TP6: { weekday: 15, weekend: 18 },
+          TP7: { weekday: 21, weekend: 25 },
+        },
+        P: {
+          TP1: { weekday: 11, weekend: 16 },
+          TP2: { weekday: 13, weekend: 17 },
+          TP3: { weekday: 15, weekend: 18 },
+          TP4: { weekday: 15, weekend: 19 },
+          TP5: { weekday: 16, weekend: 19 },
+          TP6: { weekday: 17, weekend: 21 },
+          TP7: { weekday: 23, weekend: 28 },
+        },
+      },
+      "1br": {
+        S: {
+          TP1: { weekday: 21, weekend: 27 },
+          TP2: { weekday: 24, weekend: 29 },
+          TP3: { weekday: 26, weekend: 31 },
+          TP4: { weekday: 28, weekend: 33 },
+          TP5: { weekday: 30, weekend: 34 },
+          TP6: { weekday: 32, weekend: 36 },
+          TP7: { weekday: 43, weekend: 47 },
+        },
+        P: {
+          TP1: { weekday: 24, weekend: 30 },
+          TP2: { weekday: 28, weekend: 34 },
+          TP3: { weekday: 30, weekend: 35 },
+          TP4: { weekday: 32, weekend: 37 },
+          TP5: { weekday: 34, weekend: 39 },
+          TP6: { weekday: 38, weekend: 42 },
+          TP7: { weekday: 49, weekend: 53 },
+        },
+      },
+      "2br": {
+        S: {
+          TP1: { weekday: 27, weekend: 34 },
+          TP2: { weekday: 32, weekend: 36 },
+          TP3: { weekday: 35, weekend: 39 },
+          TP4: { weekday: 36, weekend: 39 },
+          TP5: { weekday: 37, weekend: 45 },
+          TP6: { weekday: 41, weekend: 47 },
+          TP7: { weekday: 56, weekend: 63 },
+        },
+        P: {
+          TP1: { weekday: 35, weekend: 39 },
+          TP2: { weekday: 38, weekend: 42 },
+          TP3: { weekday: 39, weekend: 45 },
+          TP4: { weekday: 41, weekend: 50 },
+          TP5: { weekday: 46, weekend: 54 },
+          TP6: { weekday: 49, weekend: 59 },
+          TP7: { weekday: 67, weekend: 75 },
+        },
+      },
+      "3br": {
+        S: {
+          TP1: { weekday: 63, weekend: 72 },
+          TP2: { weekday: 68, weekend: 78 },
+          TP3: { weekday: 74, weekend: 83 },
+          TP4: { weekday: 77, weekend: 86 },
+          TP5: { weekday: 86, weekend: 97 },
+          TP6: { weekday: 93, weekend: 107 },
+          TP7: { weekday: 113, weekend: 127 },
+        },
+        P: {
+          TP1: { weekday: 74, weekend: 84 },
+          TP2: { weekday: 76, weekend: 89 },
+          TP3: { weekday: 82, weekend: 94 },
+          TP4: { weekday: 87, weekend: 98 },
+          TP5: { weekday: 98, weekend: 112 },
+          TP6: { weekday: 108, weekend: 125 },
+          TP7: { weekday: 131, weekend: 139 },
+        },
+      },
+      treehouse: {
+        STD: {
+          TP1: { weekday: 38, weekend: 43 },
+          TP2: { weekday: 41, weekend: 45 },
+          TP3: { weekday: 43, weekend: 48 },
+          TP4: { weekday: 44, weekend: 51 },
+          TP5: { weekday: 47, weekend: 52 },
+          TP6: { weekday: 51, weekend: 58 },
+          TP7: { weekday: 66, weekend: 76 },
+        },
+      },
+    },
+    RIV: {
+      tower_studio: {
+        STD: {
+          TP1: { weekday: 10, weekend: 13 },
+          TP2: { weekday: 12, weekend: 14 },
+          TP3: { weekday: 13, weekend: 15 },
+          TP4: { weekday: 14, weekend: 17 },
+          TP5: { weekday: 16, weekend: 18 },
+          TP6: { weekday: 17, weekend: 20 },
+          TP7: { weekday: 24, weekend: 27 },
+        },
+      },
+      studio: {
+        S: {
+          TP1: { weekday: 14, weekend: 17 },
+          TP2: { weekday: 16, weekend: 18 },
+          TP3: { weekday: 17, weekend: 19 },
+          TP4: { weekday: 17, weekend: 20 },
+          TP5: { weekday: 19, weekend: 22 },
+          TP6: { weekday: 21, weekend: 25 },
+          TP7: { weekday: 29, weekend: 32 },
+        },
+        P: {
+          TP1: { weekday: 17, weekend: 22 },
+          TP2: { weekday: 19, weekend: 24 },
+          TP3: { weekday: 20, weekend: 26 },
+          TP4: { weekday: 21, weekend: 26 },
+          TP5: { weekday: 24, weekend: 28 },
+          TP6: { weekday: 27, weekend: 30 },
+          TP7: { weekday: 35, weekend: 40 },
+        },
+      },
+      "1br": {
+        S: {
+          TP1: { weekday: 29, weekend: 34 },
+          TP2: { weekday: 34, weekend: 39 },
+          TP3: { weekday: 35, weekend: 42 },
+          TP4: { weekday: 36, weekend: 48 },
+          TP5: { weekday: 39, weekend: 50 },
+          TP6: { weekday: 43, weekend: 53 },
+          TP7: { weekday: 58, weekend: 68 },
+        },
+        P: {
+          TP1: { weekday: 36, weekend: 46 },
+          TP2: { weekday: 41, weekend: 50 },
+          TP3: { weekday: 44, weekend: 54 },
+          TP4: { weekday: 48, weekend: 58 },
+          TP5: { weekday: 49, weekend: 59 },
+          TP6: { weekday: 53, weekend: 63 },
+          TP7: { weekday: 68, weekend: 81 },
+        },
+      },
+      "2br": {
+        S: {
+          TP1: { weekday: 38, weekend: 47 },
+          TP2: { weekday: 44, weekend: 49 },
+          TP3: { weekday: 47, weekend: 53 },
+          TP4: { weekday: 50, weekend: 59 },
+          TP5: { weekday: 52, weekend: 63 },
+          TP6: { weekday: 56, weekend: 65 },
+          TP7: { weekday: 77, weekend: 90 },
+        },
+        P: {
+          TP1: { weekday: 47, weekend: 58 },
+          TP2: { weekday: 52, weekend: 61 },
+          TP3: { weekday: 55, weekend: 67 },
+          TP4: { weekday: 59, weekend: 70 },
+          TP5: { weekday: 65, weekend: 74 },
+          TP6: { weekday: 71, weekend: 79 },
+          TP7: { weekday: 88, weekend: 103 },
+        },
+      },
+      "3br": {
+        STD: {
+          TP1: { weekday: 103, weekend: 120 },
+          TP2: { weekday: 108, weekend: 127 },
+          TP3: { weekday: 116, weekend: 135 },
+          TP4: { weekday: 120, weekend: 141 },
+          TP5: { weekday: 129, weekend: 154 },
+          TP6: { weekday: 140, weekend: 166 },
+          TP7: { weekday: 172, weekend: 204 },
+        },
+      },
+    },
+    CCK: {
+      studio: {
+        STD: {
+          TP1: { weekday: 13, weekend: 15 },
+          TP2: { weekday: 15, weekend: 16 },
+          TP3: { weekday: 16, weekend: 17 },
+          TP4: { weekday: 17, weekend: 18 },
+          TP5: { weekday: 17, weekend: 19 },
+          TP6: { weekday: 18, weekend: 21 },
+          TP7: { weekday: 25, weekend: 28 },
+        },
+      },
+      "1br": {
+        STD: {
+          TP1: { weekday: 25, weekend: 30 },
+          TP2: { weekday: 30, weekend: 34 },
+          TP3: { weekday: 33, weekend: 36 },
+          TP4: { weekday: 34, weekend: 38 },
+          TP5: { weekday: 35, weekend: 42 },
+          TP6: { weekday: 37, weekend: 43 },
+          TP7: { weekday: 48, weekend: 54 },
+        },
+      },
+      "2br": {
+        STD: {
+          TP1: { weekday: 35, weekend: 40 },
+          TP2: { weekday: 38, weekend: 44 },
+          TP3: { weekday: 41, weekend: 47 },
+          TP4: { weekday: 43, weekend: 49 },
+          TP5: { weekday: 45, weekend: 52 },
+          TP6: { weekday: 50, weekend: 56 },
+          TP7: { weekday: 64, weekend: 72 },
+        },
+      },
+      "3br": {
+        STD: {
+          TP1: { weekday: 91, weekend: 107 },
+          TP2: { weekday: 101, weekend: 116 },
+          TP3: { weekday: 108, weekend: 125 },
+          TP4: { weekday: 113, weekend: 130 },
+          TP5: { weekday: 120, weekend: 137 },
+          TP6: { weekday: 128, weekend: 147 },
+          TP7: { weekday: 176, weekend: 206 },
+        },
+      },
+      cabin: {
+        STD: {
+          TP1: { weekday: 84, weekend: 100 },
+          TP2: { weekday: 94, weekend: 109 },
+          TP3: { weekday: 101, weekend: 117 },
+          TP4: { weekday: 107, weekend: 121 },
+          TP5: { weekday: 113, weekend: 131 },
+          TP6: { weekday: 124, weekend: 143 },
+          TP7: { weekday: 171, weekend: 196 },
+        },
+      },
+    },
+  },
   pP = {
     AUL: {
       hotel: {
@@ -16882,6 +17844,56 @@ const uP = {
     },
   },
   hP = new Set(["AUL", "GCAL", "VDH", "HH", "VB"]);
+function gc28(n, r) {
+  return (n === 1 && r === 1) ||
+    (n === 4 && r >= 7 && r <= 22) ||
+    (n === 11 && r >= 21 && r <= 25) ||
+    (n === 12 && r >= 22)
+    ? "P4"
+    : (n === 2 && r >= 27) ||
+        n === 3 ||
+        (n === 4 && r <= 6) ||
+        (n === 6 && r >= 26) ||
+        n === 7 ||
+        n === 8 ||
+        (n === 9 && r <= 2)
+      ? "P3"
+      : (n === 4 && r >= 23) ||
+          n === 5 ||
+          (n === 6 && r <= 25) ||
+          (n === 10 && r >= 6) ||
+          (n === 11 && r <= 20) ||
+          (n === 11 && r >= 26) ||
+          (n === 12 && r <= 21)
+        ? "P2"
+        : "P1";
+}
+function vd28(n, r) {
+  return (n === 4 && r >= 9 && r <= 16) ||
+    (n === 11 && r >= 21 && r <= 24) ||
+    (n === 12 && r >= 18)
+    ? "P7"
+    : (n === 3 && r >= 15) || (n === 4 && r <= 8) || (n === 4 && r >= 17)
+      ? "P6"
+      : n === 6 || n === 7 || (n === 8 && r <= 15)
+        ? "P5"
+        : (n === 5 && r >= 23) ||
+            n === 10 ||
+            (n === 11 && r <= 20) ||
+            (n === 11 && r >= 25) ||
+            (n === 12 && r <= 17)
+          ? "P4"
+          : n === 2 || (n === 3 && r <= 14) || (n === 9 && r >= 16)
+            ? "P3"
+            : (n === 5 && r <= 22) || (n === 8 && r >= 16) || (n === 9 && r <= 15)
+              ? "P2"
+              : "P1";
+}
+function wP28(n, r, s, a) {
+  if (a >= 2028 && n === "GCAL") return gc28(r, s);
+  if (a >= 2028 && n === "VDH") return vd28(r, s);
+  return wP(n, r, s);
+}
 function wP(n, r, s) {
   switch (n) {
     case "AUL":
@@ -16899,7 +17911,7 @@ function wP(n, r, s) {
   }
 }
 function yP(n) {
-  return n >= 2027 ? fP : vw;
+  return n >= 2028 ? pts2028 : n >= 2027 ? fP : vw;
 }
 function gw(n, r, s, a, u) {
   const d = [],
@@ -16914,9 +17926,9 @@ function gw(n, r, s, a, u) {
       E = k.getDate(),
       _ = lP(g);
     let v, x;
-    if (m) (v = wP(n, S, E)), (x = pP[n]?.[r]?.[s]?.[v]);
+    if (m) (v = wP28(n, S, E, P)), (x = pP[n]?.[r]?.[s]?.[v]);
     else {
-      const b = P >= 2027 ? mw(S, E) : yw(S, E);
+      const b = seasonFor(P, S, E);
       (v = b), (x = yP(P)[n]?.[r]?.[s]?.[b]);
     }
     const R = x ? (_ ? x.weekend : x.weekday) : 0;
@@ -17138,7 +18150,7 @@ function PP({
         ? `${a} → ${u}`
         : "Click another date to set check-out"
       : "Click a date to set check-in",
-    J = b.some(({ year: K }) => K >= 2028);
+    J = (n === "AUL" || n === "VB" || n === "HH") && b.some(({ year: K }) => K >= 2028);
   return h.jsxs("div", {
     className: "bg-card border border-border rounded-xl overflow-hidden",
     children: [
@@ -17179,7 +18191,7 @@ function PP({
             h.jsx("span", { className: "shrink-0 mt-0.5", children: "⚠" }),
             h.jsx("span", {
               children:
-                "2028 point charts haven't been released yet — points shown for 2028 are estimates based on 2027 values and may change.",
+                "Disney hasn't posted a 2028 points chart for this resort yet — 2028 nights use the current chart and may change.",
             }),
           ],
         }),
@@ -21677,7 +22689,7 @@ function I2() {
               h.jsx("p", {
                 className: "text-muted-foreground text-sm mt-1",
                 children:
-                  "2026 & 2027 DVC point charts — select a resort and dates to compare every room type, or choose a specific room for the full breakdown.",
+                  "2026, 2027 & 2028 DVC point charts — select a resort and dates to compare every room type, or choose a specific room for the full breakdown.",
               }),
             ],
           }),
@@ -22186,11 +23198,11 @@ function I2() {
                                                   className: `text-xs px-1.5 py-0.5 rounded font-medium ${li[I.season]}`,
                                                   children: Ao[I.season],
                                                 }),
-                                                I.year === 2027 &&
+                                                I.year >= 2027 &&
                                                   h.jsx(Rp, {
                                                     className:
                                                       "text-xs bg-blue-600/80 text-white border-blue-500 py-0 h-5 font-semibold",
-                                                    children: "2027",
+                                                    children: String(I.year),
                                                   }),
                                                 I.weekend &&
                                                   h.jsx(Rp, {
@@ -22332,7 +23344,7 @@ function I2() {
                               className:
                                 "rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-300",
                               children:
-                                "Your stay spans both 2026 and 2027 — each night uses the correct year's point chart automatically.",
+                                "Your stay spans more than one year — each night uses the correct year's point chart automatically.",
                             }),
                         ],
                       }),
@@ -22451,6 +23463,12 @@ function I2() {
                                       "text-muted-foreground text-xs mt-1.5 leading-tight",
                                     children: (cP[s] ?? {})[I],
                                   }),
+                                  cP28[s] &&
+                                    h.jsx("p", {
+                                      className:
+                                        "text-muted-foreground text-[10px] mt-1 leading-tight",
+                                      children: ["2028: ", cP28[s][I]],
+                                    }),
                                 ],
                               },
                               I,
@@ -22470,7 +23488,7 @@ function I2() {
               })
             : h.jsx("div", {
                 className: "grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8",
-                children: [2026, 2027].map((I) => {
+                children: [2026, 2027, 2028].map((I) => {
                   const W = aP(I);
                   return h.jsxs(
                     dt,
@@ -22485,11 +23503,11 @@ function I2() {
                             children: [
                               I,
                               " Season Reference",
-                              I === 2027 &&
+                              I >= 2027 &&
                                 h.jsx("span", {
                                   className:
                                     "inline-block text-[10px] bg-blue-600/80 text-white px-1.5 py-0.5 rounded font-semibold",
-                                  children: "2027",
+                                  children: String(I),
                                 }),
                             ],
                           }),
